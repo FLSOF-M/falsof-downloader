@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falsof Downloader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #ff0000; --bg: #0c0c0c; --card: #181818; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: white; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 600px; text-align: center; }
+        .main-box { background: var(--card); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; }
+        
+        /* تغيير الاسم هنا */
+        h1 { color: #fff; margin-bottom: 10px; font-size: 28px; }
+        h1 span { color: var(--primary); }
+        
+        .social-icons { margin-bottom: 25px; font-size: 24px; color: #555; display: flex; justify-content: center; gap: 20px; }
+        .social-icons i:hover { color: var(--primary); transition: 0.3s; }
+        
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 15px; border-radius: 10px; border: 1px solid #333; background: #000; color: white; outline: none; }
+        button { background: var(--primary); color: white; border: none; padding: 0 25px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        
+        .result-card { margin-top: 30px; background: #222; border-radius: 15px; overflow: hidden; border: 1px solid #444; }
+        .thumb { width: 100%; height: auto; }
+        .video-info { padding: 20px; }
+        .quality-item { display: flex; justify-content: space-between; align-items: center; background: #2a2a2a; padding: 12px 15px; margin-bottom: 8px; border-radius: 8px; }
+        .download-link { background: #28a745; color: white; text-decoration: none; padding: 6px 15px; border-radius: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-box">
+            <h1>Falsof <span>Downloader</span></h1>
+            
+            <div class="social-icons">
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-tiktok"></i>
+            </div>
+            
+            <form action="/get_link" method="POST" class="input-group">
+                <input type="text" name="video_url" placeholder="ضع رابط الفيديو هنا..." required>
+                <button type="submit">استخراج</button>
+            </form>
+
+            {% if qualities %}
+            <div class="result-card">
+                <img src="{{ thumbnail }}" class="thumb">
+                <div class="video-info">
+                    <strong style="display:block; margin-bottom:15px;">{{ title }}</strong>
+                    {% for q in qualities %}
+                    <div class="quality-item">
+                        <span><i class="fas fa-video"></i> {{ q.res }}</span>
+                        <a href="{{ q.url }}" class="download-link" target="_blank">تحميل <i class="fas fa-download"></i></a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
